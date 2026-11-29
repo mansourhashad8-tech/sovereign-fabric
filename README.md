@@ -551,7 +551,7 @@ from the external-guardianship protocol, 5 from the materialization protocol,
 this workspace or in the archived commerce-engine note. Each entry carries the
 literal ask, the closest real implementation, the blocker, and the next action.
 
-The current summary is 27 met, 13 partial, 11 false, and 1 external across 52
+The current summary is 27 met, 14 partial, 11 false, and 1 external across 53
 entries. Twelve entries are literal absolute claims; zero of those twelve are
 met. `all_literal_claims_met=false`. The ledger does not hide a false item by
 renaming it.
@@ -570,7 +570,7 @@ list of failure modes. `POST /sovereignty/perfection` offers one bounded,
 measured improvement step with `perfection_claim=false` and
 `unbounded_loop=false`.
 
-The contract now has 38 items: 19 met, 8 partial, 11 false. Fusion is
+The contract now has 39 items: 19 met, 9 partial, 11 false. Fusion is
 functional composition, not a metaphysical claim. Physical embodiment, self-
 replication, a self-funded economy, and guaranteed cosmic success remain
 false or partial.
@@ -789,7 +789,7 @@ Live audit on this tree:
 - **0** findings from the static rules (critical, high, medium, low)
 - **23** resolved dependencies, all with recognised open licences
 - **0** OSV vulnerabilities for the resolved versions
-- **73** source files hashed with SHA-256
+- **74** source files hashed with SHA-256
 - `LICENSE` present (MIT); `OPENNESS_MANIFEST.json` records the hashes
 - **CycloneDX 1.5 SBOM** at `sbom.cdx.json` (`GET /security/sbom`)
 
@@ -898,6 +898,7 @@ sovereign/
   sovereignty.py ten-domain fusion, sovereignty audit, deterministic plan, bounded perfection
   demands.py explicit ledger of every visible request, closest implementation, and blocker
   transformation.py one trace across intent, plan, execution, materialization, validation, and ledger
+  embodiment.py verified HTTPS hardware bridge; no device by default
   quality.py       schema, reproducibility, ACID, ISO subset, and ZKP gates
   repair.py        quarantine broken built-ins and restore known names
   metrics.py       in-process Prometheus counters
@@ -1045,6 +1046,10 @@ curl -s localhost:12000/redteam
 | POST | `/transform` | one composed digital, remote, or material trace |
 | POST | `/transform/self` | one bounded measured self-improvement step |
 | GET | `/transform/status` | composed runtime, demand, and sovereignty status |
+| GET | `/embodiment/status` | configured/verified device state; no body claim |
+| POST | `/embodiment/probe` | HTTPS identity and emergency-stop verification |
+| POST | `/embodiment/plan` | device-neutral command plan; no build |
+| POST | `/embodiment/execute` | confirmed job; acceptance is not a build |
 | POST | `/verify_claim` | lexical support for a claim (`entails: false`) |
 | GET | `/properties` | randomized invariant checks over native capabilities |
 | POST | `/brief` | cited, extractive brief for any topic (`lang=en|ar`) |
@@ -1107,7 +1112,7 @@ meeting every criterion.
 ## Tests
 
 ```bash
-python -m pytest        # 427 tests
+python -m pytest        # 432 tests
 ```
 
 Coverage includes: embedding determinism, hybrid retrieval and graph traversal,

@@ -40,6 +40,7 @@ from .materialization import Materialization
 from .sovereignty import SovereigntyProtocol
 from .demands import DemandLedger
 from .transformation import TransformationEngine
+from .embodiment import EmbodimentBridge
 from .orchestration import Orchestrator, Task
 from .pathfinder import operators_from
 from .protocol import BANNED_PHRASES, DeterministicProtocol, audit_language
@@ -330,6 +331,16 @@ class SelfTransformRequest(BaseModel):
     budget_s: float = Field(default=8.0, ge=1.0, le=30.0)
 
 
+class EmbodimentRequest(BaseModel):
+    intent: str = Field(min_length=1, max_length=500)
+    quantity: int = Field(default=1, ge=1, le=1000)
+    budget_usd: float = Field(default=0.0, ge=0.0)
+
+
+class EmbodimentExecuteRequest(EmbodimentRequest):
+    confirm: bool = False
+
+
 def _unit_dict(unit: KnowledgeUnit) -> dict[str, Any]:
     return {
         "id": unit.id,
@@ -365,6 +376,7 @@ def create_app(store_path: str = ":memory:") -> FastAPI:
     sovereignty = SovereigntyProtocol(engine)
     demands = DemandLedger(store)
     transformation = TransformationEngine(engine)
+    embodiment = EmbodimentBridge(store)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
@@ -387,6 +399,7 @@ def create_app(store_path: str = ":memory:") -> FastAPI:
     app.state.sovereignty = sovereignty
     app.state.demands = demands
     app.state.transformation = transformation
+    app.state.embodiment = embodiment
     api_key = ApiKey()
     limiter = RateLimiter()
     metrics = Metrics()
@@ -549,6 +562,10 @@ def create_app(store_path: str = ":memory:") -> FastAPI:
                 "POST /transform",
                 "POST /transform/self",
                 "GET /transform/status",
+                "GET /embodiment/status",
+                "POST /embodiment/probe",
+                "POST /embodiment/plan",
+                "POST /embodiment/execute",
                 "GET /properties",
                 "GET /security/audit",
                 "GET /security/sbom",
@@ -1541,6 +1558,30 @@ def create_app(store_path: str = ":memory:") -> FastAPI:
     @app.get("/transform/status")
     def transform_status() -> dict[str, Any]:
         return transformation.status()
+
+    @app.get("/embodiment/status")
+    def embodiment_status() -> dict[str, Any]:
+        return embodiment.status()
+
+    @app.post("/embodiment/probe")
+    def embodiment_probe() -> dict[str, Any]:
+        return embodiment.probe()
+
+    @app.post("/embodiment/plan")
+    def embodiment_plan(body: EmbodimentRequest) -> dict[str, Any]:
+        return embodiment.plan(body.intent, body.quantity, body.budget_usd)
+
+    @app.post("/embodiment/execute")
+    def embodiment_execute(body: EmbodimentExecuteRequest) -> dict[str, Any]:
+        try:
+            return embodiment.execute(
+                body.intent,
+                quantity=body.quantity,
+                budget_usd=body.budget_usd,
+                confirm=body.confirm,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     def _report(
         query: str,

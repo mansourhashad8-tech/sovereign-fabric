@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-27T11:32:29.468775+00:00",
-  "commit": "82e21081e27af50b05801c3894a6be9c0fdaafd0",
+  "generated_at": "2026-11-29T13:28:17.963154+00:00",
+  "commit": "0e26df99a00d9a2c2984c58d9ecc8e2eb736eb64",
   "root": "sovereign",
-  "duration_s": 0.461,
+  "duration_s": 0.45,
   "license_file": "LICENSE",
   "source_files": [
     {
@@ -27,8 +27,8 @@
     },
     {
       "path": "sovereign/api.py",
-      "sha256": "cdfdc06779e0392767521ac9c36696e6860e2e5d9df8f774a82ca58023008696",
-      "lines": 1623
+      "sha256": "e3d5c0ec0f73e9e5b1015db59621b605a8efa613959bd77c7ea61325989b8103",
+      "lines": 1664
     },
     {
       "path": "sovereign/arabic.py",
@@ -72,8 +72,8 @@
     },
     {
       "path": "sovereign/contract.py",
-      "sha256": "39cd38e0eeebc560b3d1543f8008fd72a3b20c2e0509c196f2ca94c3f03cd822",
-      "lines": 331
+      "sha256": "99951db2bd031e3d6006685db7cb1e1d430eb5a4e9b82e7ae5d35de8b645a2a4",
+      "lines": 338
     },
     {
       "path": "sovereign/cosmic.py",
@@ -97,13 +97,18 @@
     },
     {
       "path": "sovereign/demands.py",
-      "sha256": "edc974079934ac28b79b860ed110b113c5c2a1bfcb108467cad5782825d9f3af",
-      "lines": 307
+      "sha256": "66614c3743b488bdbcba0a9bcc0f903c214da64ca9749f8c327b640300fba544",
+      "lines": 308
     },
     {
       "path": "sovereign/diagnostics.py",
       "sha256": "6365a6a0cc566ddb32b0e33e8cd4b03283626b57e4dcfdfa13941c0a260d4ac1",
       "lines": 88
+    },
+    {
+      "path": "sovereign/embodiment.py",
+      "sha256": "41f6a96b6757093955aa5f7c00a64c5f12024ca41ccf3b5a9461a5c6a50ee21b",
+      "lines": 207
     },
     {
       "path": "sovereign/evidence.py",
@@ -197,8 +202,8 @@
     },
     {
       "path": "sovereign/materialization.py",
-      "sha256": "bc7390328a6a8236bf92c91a752b833f9788226d23bb14adeaa97f6afe52f267",
-      "lines": 418
+      "sha256": "098a3f30a6f48215886b4c66b7abf87a9e8fdf18213374de6c462c64220093bd",
+      "lines": 419
     },
     {
       "path": "sovereign/media.py",
@@ -535,7 +540,7 @@
     },
     {
       "name": "uvicorn",
-      "version": "0.54.0",
+      "version": "0.55.0",
       "license": "BSD-3-Clause",
       "open_source": true,
       "direct": true

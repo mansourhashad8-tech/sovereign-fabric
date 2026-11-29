@@ -49,6 +49,7 @@ _SOURCE_MAP = {
     "security_invariants": "protocol_1",
     "openness_ci": "protocol_1",
     "absolute_unbounded": "protocol_1",
+    "embodiment_bridge": "protocol_2",
     "physical_materialization": "protocol_2",
     "self_manufacturing": "protocol_2",
     "sovereign_economy": "protocol_2",

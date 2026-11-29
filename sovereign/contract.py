@@ -107,6 +107,13 @@ REQUIREMENTS: list[dict[str, Any]] = [
         "note": "no sensors, actuators, or physical bridge",
     },
     {
+        "id": "embodiment_bridge",
+        "need": "connect to a real printer, robot, sensor, or actuator",
+        "status": "partial",
+        "evidence": ["embodiment.py", "/embodiment/status", "/embodiment/probe", "/embodiment/execute"],
+        "note": "verified HTTPS bridge and guarded job submission; no device is present by default",
+    },
+    {
         "id": "physical_materialization",
         "need": "design, print, assemble, and install physical infrastructure",
         "status": "partial",

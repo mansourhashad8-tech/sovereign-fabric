@@ -3,7 +3,7 @@
   "specVersion": "1.5",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-27T11:32:29.959904+00:00",
+    "timestamp": "2026-11-29T13:28:18.449640+00:00",
     "tools": [
       {
         "vendor": "sovereign-fabric",
@@ -329,10 +329,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/uvicorn@0.54.0",
+      "bom-ref": "pkg:pypi/uvicorn@0.55.0",
       "name": "uvicorn",
-      "version": "0.54.0",
-      "purl": "pkg:pypi/uvicorn@0.54.0",
+      "version": "0.55.0",
+      "purl": "pkg:pypi/uvicorn@0.55.0",
       "licenses": [
         {
           "license": {
