@@ -543,6 +543,15 @@ nearest honest implementation, its blocker, and its next action. It reports
 ledger converts each known gap into a mitigation and a testable next step; it
 does not claim that residual physical, economic, legal, or security risk is zero.
 
+## Transmutation control plane
+
+`POST /transmutation/formalize` turns an Arabic/English amount request into
+a Lean 4 request record and theorem, with the beneficiary locked. The SP1,
+Flashbots, and Aave/Morpho adapters are preflight-gated: with no Lean binary,
+SP1 wrapper, relay, vault, capital, or liquidity, the trace is blocked with no
+proof hash and no transaction hash. The control-plane Docker image is
+`deploy/transmutation/Dockerfile`; it is not the full four-component stack.
+
 ## Demand ledger
 
 `GET /demands` is the explicit matrix of the visible conversation: 27 demands
@@ -551,7 +560,7 @@ from the external-guardianship protocol, 5 from the materialization protocol,
 this workspace or in the archived commerce-engine note. Each entry carries the
 literal ask, the closest real implementation, the blocker, and the next action.
 
-The current summary is 27 met, 14 partial, 11 false, and 1 external across 53
+The current summary is 27 met, 15 partial, 11 false, and 1 external across 54
 entries. Twelve entries are literal absolute claims; zero of those twelve are
 met. `all_literal_claims_met=false`. The ledger does not hide a false item by
 renaming it.
@@ -570,7 +579,7 @@ list of failure modes. `POST /sovereignty/perfection` offers one bounded,
 measured improvement step with `perfection_claim=false` and
 `unbounded_loop=false`.
 
-The contract now has 39 items: 19 met, 9 partial, 11 false. Fusion is
+The contract now has 40 items: 19 met, 10 partial, 11 false. Fusion is
 functional composition, not a metaphysical claim. Physical embodiment, self-
 replication, a self-funded economy, and guaranteed cosmic success remain
 false or partial.
@@ -789,7 +798,7 @@ Live audit on this tree:
 - **0** findings from the static rules (critical, high, medium, low)
 - **23** resolved dependencies, all with recognised open licences
 - **0** OSV vulnerabilities for the resolved versions
-- **74** source files hashed with SHA-256
+- **75** source files hashed with SHA-256
 - `LICENSE` present (MIT); `OPENNESS_MANIFEST.json` records the hashes
 - **CycloneDX 1.5 SBOM** at `sbom.cdx.json` (`GET /security/sbom`)
 
@@ -899,6 +908,7 @@ sovereign/
   demands.py explicit ledger of every visible request, closest implementation, and blocker
   transformation.py one trace across intent, plan, execution, materialization, validation, and ledger
   embodiment.py verified HTTPS hardware bridge; no device by default
+  transmutation.py Lean 4 request spec plus SP1/Flashbots/Aave adapters; no cash claim
   quality.py       schema, reproducibility, ACID, ISO subset, and ZKP gates
   repair.py        quarantine broken built-ins and restore known names
   metrics.py       in-process Prometheus counters
@@ -1050,6 +1060,10 @@ curl -s localhost:12000/redteam
 | POST | `/embodiment/probe` | HTTPS identity and emergency-stop verification |
 | POST | `/embodiment/plan` | device-neutral command plan; no build |
 | POST | `/embodiment/execute` | confirmed job; acceptance is not a build |
+| POST | `/transmutation/formalize` | Arabic/English intent -> Lean 4 request spec |
+| GET | `/transmutation/preflight` | exact missing Lean/SP1/relay/vault dependencies |
+| POST | `/transmutation/execute` | composed path; blocked without proof, relay, vault, and capital |
+| GET | `/transmutation/ui` | only lean_output, proof_hash, tx_hash; no narrative |
 | POST | `/verify_claim` | lexical support for a claim (`entails: false`) |
 | GET | `/properties` | randomized invariant checks over native capabilities |
 | POST | `/brief` | cited, extractive brief for any topic (`lang=en|ar`) |
@@ -1112,7 +1126,7 @@ meeting every criterion.
 ## Tests
 
 ```bash
-python -m pytest        # 432 tests
+python -m pytest        # 439 tests
 ```
 
 Coverage includes: embedding determinism, hybrid retrieval and graph traversal,

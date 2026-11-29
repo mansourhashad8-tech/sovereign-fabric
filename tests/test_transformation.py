@@ -59,7 +59,7 @@ def test_status_reports_demand_and_false_absolutes():
         assert status["literal_transformation"] is False
         assert status["physical_body"] is False
         assert status["sovereignty"]["absolute_sovereignty"] is False
-        assert status["demand_summary"]["total"] == 53
+        assert status["demand_summary"]["total"] == 54
     finally:
         store.close()
 

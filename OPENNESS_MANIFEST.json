@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-29T13:28:17.963154+00:00",
-  "commit": "0e26df99a00d9a2c2984c58d9ecc8e2eb736eb64",
+  "generated_at": "2026-11-29T13:34:09.566393+00:00",
+  "commit": "a085be105069dbfad675ad5c26f679e0c14b1cde",
   "root": "sovereign",
-  "duration_s": 0.45,
+  "duration_s": 0.452,
   "license_file": "LICENSE",
   "source_files": [
     {
@@ -27,8 +27,8 @@
     },
     {
       "path": "sovereign/api.py",
-      "sha256": "e3d5c0ec0f73e9e5b1015db59621b605a8efa613959bd77c7ea61325989b8103",
-      "lines": 1664
+      "sha256": "cda2537f9327640bbf75a82d3cef7805da2c3cb36424deaa6b164fb3aa9092f7",
+      "lines": 1698
     },
     {
       "path": "sovereign/arabic.py",
@@ -72,8 +72,8 @@
     },
     {
       "path": "sovereign/contract.py",
-      "sha256": "99951db2bd031e3d6006685db7cb1e1d430eb5a4e9b82e7ae5d35de8b645a2a4",
-      "lines": 338
+      "sha256": "55a70dda9fd71d03ea330016a9ce5ec1bb774e823256f330db472d7ccc36f222",
+      "lines": 345
     },
     {
       "path": "sovereign/cosmic.py",
@@ -97,8 +97,8 @@
     },
     {
       "path": "sovereign/demands.py",
-      "sha256": "66614c3743b488bdbcba0a9bcc0f903c214da64ca9749f8c327b640300fba544",
-      "lines": 308
+      "sha256": "37a815cb8b088b5191e4dd09dcf663a7d1b07d2532ea0313458529fb3e232f13",
+      "lines": 310
     },
     {
       "path": "sovereign/diagnostics.py",
@@ -202,8 +202,8 @@
     },
     {
       "path": "sovereign/materialization.py",
-      "sha256": "098a3f30a6f48215886b4c66b7abf87a9e8fdf18213374de6c462c64220093bd",
-      "lines": 419
+      "sha256": "188b44131350fd12221c7786c09d078e6e5fd96e6846854cdf5b32d60bafd210",
+      "lines": 420
     },
     {
       "path": "sovereign/media.py",
@@ -364,6 +364,11 @@
       "path": "sovereign/transformation.py",
       "sha256": "0f5ead750de604b7a451f3a4d045e331e3eb7b1ff98ba8c6d9a629014c3b6c81",
       "lines": 255
+    },
+    {
+      "path": "sovereign/transmutation.py",
+      "sha256": "e5ba8256743faf592bf5ca5b16c05af176934d21b13b47f7d71f30e922e4fe6a",
+      "lines": 346
     },
     {
       "path": "sovereign/validator.py",

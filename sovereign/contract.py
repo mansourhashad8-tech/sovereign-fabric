@@ -107,6 +107,13 @@ REQUIREMENTS: list[dict[str, Any]] = [
         "note": "no sensors, actuators, or physical bridge",
     },
     {
+        "id": "lean_sp1_vault_integration",
+        "need": "compose Lean 4, SP1, Flashbots, and Aave/Morpho into one transmutation path",
+        "status": "partial",
+        "evidence": ["transmutation.py", "/transmutation/formalize", "/transmutation/preflight"],
+        "note": "Lean source and adapters exist; Lean/SP1 binaries, relay, vault, capital, and liquidity are absent",
+    },
+    {
         "id": "embodiment_bridge",
         "need": "connect to a real printer, robot, sensor, or actuator",
         "status": "partial",

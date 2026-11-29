@@ -41,6 +41,7 @@ from .sovereignty import SovereigntyProtocol
 from .demands import DemandLedger
 from .transformation import TransformationEngine
 from .embodiment import EmbodimentBridge
+from .transmutation import BENEFICIARY, TransmutationEngine
 from .orchestration import Orchestrator, Task
 from .pathfinder import operators_from
 from .protocol import BANNED_PHRASES, DeterministicProtocol, audit_language
@@ -341,6 +342,11 @@ class EmbodimentExecuteRequest(EmbodimentRequest):
     confirm: bool = False
 
 
+class TransmutationRequest(BaseModel):
+    intent: str = Field(min_length=1, max_length=500)
+    beneficiary: str = Field(default=BENEFICIARY, max_length=42)
+
+
 def _unit_dict(unit: KnowledgeUnit) -> dict[str, Any]:
     return {
         "id": unit.id,
@@ -377,6 +383,7 @@ def create_app(store_path: str = ":memory:") -> FastAPI:
     demands = DemandLedger(store)
     transformation = TransformationEngine(engine)
     embodiment = EmbodimentBridge(store)
+    transmutation = TransmutationEngine(store)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
@@ -400,6 +407,7 @@ def create_app(store_path: str = ":memory:") -> FastAPI:
     app.state.demands = demands
     app.state.transformation = transformation
     app.state.embodiment = embodiment
+    app.state.transmutation = transmutation
     api_key = ApiKey()
     limiter = RateLimiter()
     metrics = Metrics()
@@ -566,6 +574,10 @@ def create_app(store_path: str = ":memory:") -> FastAPI:
                 "POST /embodiment/probe",
                 "POST /embodiment/plan",
                 "POST /embodiment/execute",
+                "POST /transmutation/formalize",
+                "GET /transmutation/preflight",
+                "POST /transmutation/execute",
+                "GET /transmutation/ui",
                 "GET /properties",
                 "GET /security/audit",
                 "GET /security/sbom",
@@ -1582,6 +1594,28 @@ def create_app(store_path: str = ":memory:") -> FastAPI:
             )
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    @app.post("/transmutation/formalize")
+    def transmutation_formalize(body: TransmutationRequest) -> dict[str, Any]:
+        try:
+            return transmutation.formalize(body.intent, body.beneficiary)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    @app.get("/transmutation/preflight")
+    def transmutation_preflight() -> dict[str, Any]:
+        return transmutation.preflight()
+
+    @app.post("/transmutation/execute")
+    def transmutation_execute(body: TransmutationRequest) -> dict[str, Any]:
+        try:
+            return transmutation.execute(body.intent, body.beneficiary)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    @app.get("/transmutation/ui")
+    def transmutation_ui() -> dict[str, Any]:
+        return transmutation.ui()
 
     def _report(
         query: str,
