@@ -107,6 +107,13 @@ REQUIREMENTS: list[dict[str, Any]] = [
         "note": "no sensors, actuators, or physical bridge",
     },
     {
+        "id": "suave_auction_integration",
+        "need": "assemble SUAVE block-auction components and sell bundles for real revenue",
+        "status": "partial",
+        "evidence": ["auction.py", "/auction/status", "/auction/preflight", "deploy/auction/run-local.sh"],
+        "note": "local SUAVE devnet and OFA example run; local sETH and a demo relay, no real market revenue",
+    },
+    {
         "id": "lean_sp1_vault_integration",
         "need": "compose Lean 4, SP1, Flashbots, and Aave/Morpho into one transmutation path",
         "status": "partial",

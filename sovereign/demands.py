@@ -18,6 +18,7 @@ SOURCE_LABELS = {
     "protocol_2": "materialization and sovereign-economy protocol",
     "protocol_3": "absolute sovereignty and ontological-perfection protocol",
     "protocol_4": "Lean/SP1/Aave transmutation protocol",
+    "protocol_5": "SUAVE block-auction protocol",
     "prior_build": "earlier build commitments in this workspace",
     "legacy_external": "work preserved outside this repository",
 }
@@ -50,6 +51,7 @@ _SOURCE_MAP = {
     "security_invariants": "protocol_1",
     "openness_ci": "protocol_1",
     "absolute_unbounded": "protocol_1",
+    "suave_auction_integration": "protocol_5",
     "lean_sp1_vault_integration": "protocol_4",
     "embodiment_bridge": "protocol_2",
     "physical_materialization": "protocol_2",

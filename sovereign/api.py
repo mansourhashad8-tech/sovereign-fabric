@@ -42,6 +42,7 @@ from .demands import DemandLedger
 from .transformation import TransformationEngine
 from .embodiment import EmbodimentBridge
 from .transmutation import BENEFICIARY, TransmutationEngine
+from .auction import AuctionEngine
 from .orchestration import Orchestrator, Task
 from .pathfinder import operators_from
 from .protocol import BANNED_PHRASES, DeterministicProtocol, audit_language
@@ -384,6 +385,7 @@ def create_app(store_path: str = ":memory:") -> FastAPI:
     transformation = TransformationEngine(engine)
     embodiment = EmbodimentBridge(store)
     transmutation = TransmutationEngine(store)
+    auction = AuctionEngine(store)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
@@ -408,6 +410,7 @@ def create_app(store_path: str = ":memory:") -> FastAPI:
     app.state.transformation = transformation
     app.state.embodiment = embodiment
     app.state.transmutation = transmutation
+    app.state.auction = auction
     api_key = ApiKey()
     limiter = RateLimiter()
     metrics = Metrics()
@@ -578,6 +581,9 @@ def create_app(store_path: str = ":memory:") -> FastAPI:
                 "GET /transmutation/preflight",
                 "POST /transmutation/execute",
                 "GET /transmutation/ui",
+                "GET /auction/status",
+                "GET /auction/preflight",
+                "GET /auction/ui",
                 "GET /properties",
                 "GET /security/audit",
                 "GET /security/sbom",
@@ -1616,6 +1622,18 @@ def create_app(store_path: str = ":memory:") -> FastAPI:
     @app.get("/transmutation/ui")
     def transmutation_ui() -> dict[str, Any]:
         return transmutation.ui()
+
+    @app.get("/auction/status")
+    def auction_status() -> dict[str, Any]:
+        return auction.status()
+
+    @app.get("/auction/preflight")
+    def auction_preflight() -> dict[str, Any]:
+        return auction.preflight()
+
+    @app.get("/auction/ui")
+    def auction_ui() -> dict[str, Any]:
+        return auction.ui()
 
     def _report(
         query: str,

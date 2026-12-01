@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-29T13:34:09.566393+00:00",
-  "commit": "a085be105069dbfad675ad5c26f679e0c14b1cde",
+  "generated_at": "2026-12-01T15:56:24.665502+00:00",
+  "commit": "de9679a68f8084887c1201ec9310bb56a2eca3c4",
   "root": "sovereign",
-  "duration_s": 0.452,
+  "duration_s": 0.443,
   "license_file": "LICENSE",
   "source_files": [
     {
@@ -27,13 +27,18 @@
     },
     {
       "path": "sovereign/api.py",
-      "sha256": "cda2537f9327640bbf75a82d3cef7805da2c3cb36424deaa6b164fb3aa9092f7",
-      "lines": 1698
+      "sha256": "c7bce5acbc182a5dbea88d2e5ce4769cf5233631ba75321e94c2210a24ca4357",
+      "lines": 1716
     },
     {
       "path": "sovereign/arabic.py",
       "sha256": "d0f95aaff0b026860afa61a96aa02c3ab1d9da3f5766cce8037c2f323eddc398",
       "lines": 62
+    },
+    {
+      "path": "sovereign/auction.py",
+      "sha256": "84820af84c807fedcc643199496fa5dc5aa782bb6e87cfc025593784f271e662",
+      "lines": 136
     },
     {
       "path": "sovereign/autonomy.py",
@@ -72,8 +77,8 @@
     },
     {
       "path": "sovereign/contract.py",
-      "sha256": "55a70dda9fd71d03ea330016a9ce5ec1bb774e823256f330db472d7ccc36f222",
-      "lines": 345
+      "sha256": "c3836195764eeab8edac30cbc18686f3ac5ba50b875105b7bd5eeaffd2ea2b15",
+      "lines": 352
     },
     {
       "path": "sovereign/cosmic.py",
@@ -97,8 +102,8 @@
     },
     {
       "path": "sovereign/demands.py",
-      "sha256": "37a815cb8b088b5191e4dd09dcf663a7d1b07d2532ea0313458529fb3e232f13",
-      "lines": 310
+      "sha256": "fcf82edece8f58d013b8478cabaac9e61610f952f748c44f05f582c73b8d4cbd",
+      "lines": 312
     },
     {
       "path": "sovereign/diagnostics.py",
@@ -202,8 +207,8 @@
     },
     {
       "path": "sovereign/materialization.py",
-      "sha256": "188b44131350fd12221c7786c09d078e6e5fd96e6846854cdf5b32d60bafd210",
-      "lines": 420
+      "sha256": "c432d2a8d6dd4e9ca6385b4a3b6ef9b044adc0976cf9b166ac8e8382287c82ba",
+      "lines": 421
     },
     {
       "path": "sovereign/media.py",
@@ -468,7 +473,7 @@
     },
     {
       "name": "opentelemetry-api",
-      "version": "1.45.2",
+      "version": "1.45.3",
       "license": "Apache-2.0",
       "open_source": true,
       "direct": false
