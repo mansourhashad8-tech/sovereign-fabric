@@ -77,6 +77,8 @@ class AuctionEngine:
         suave = self._rpc(endpoints["suave_rpc"], "eth_blockNumber")
         l1 = self._rpc(endpoints["l1_rpc"], "eth_blockNumber")
         examples_dir = endpoints["examples_dir"]
+        docker_binary = shutil.which("docker")
+        go_binary = shutil.which("go")
         checks = {
             "suave_rpc": {"ok": bool(suave["ok"]), "url": endpoints["suave_rpc"]},
             "l1_rpc": {"ok": bool(l1["ok"]), "url": endpoints["l1_rpc"]},
@@ -84,8 +86,12 @@ class AuctionEngine:
                 "ok": bool(examples_dir and os.path.isdir(examples_dir)),
                 "path": examples_dir or None,
             },
-            "docker": {"ok": bool(shutil.which("docker")), "binary": shutil.which("docker")},
-            "go": {"ok": bool(shutil.which("go")), "binary": shutil.which("go")},
+            "docker": {"ok": bool(docker_binary), "binary": docker_binary},
+            "go": {
+                "ok": bool(go_binary or docker_binary),
+                "binary": go_binary,
+                "fallback": "docker" if docker_binary and not go_binary else None,
+            },
             "builder_url": {"ok": bool(endpoints["builder_url"]), "url": endpoints["builder_url"] or None},
         }
         local_demo = all(

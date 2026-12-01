@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-01T15:56:24.665502+00:00",
-  "commit": "de9679a68f8084887c1201ec9310bb56a2eca3c4",
+  "generated_at": "2026-12-01T15:58:43.073388+00:00",
+  "commit": "d6f29eabb0a1b16a66912094d8dcdf3723d6304b",
   "root": "sovereign",
-  "duration_s": 0.443,
+  "duration_s": 0.458,
   "license_file": "LICENSE",
   "source_files": [
     {
@@ -37,8 +37,8 @@
     },
     {
       "path": "sovereign/auction.py",
-      "sha256": "84820af84c807fedcc643199496fa5dc5aa782bb6e87cfc025593784f271e662",
-      "lines": 136
+      "sha256": "c094665f12211937addf87a872efa9d7068f104b5f249095bf94811e1128a9b4",
+      "lines": 142
     },
     {
       "path": "sovereign/autonomy.py",
