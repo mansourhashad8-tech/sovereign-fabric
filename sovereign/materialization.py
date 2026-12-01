@@ -341,6 +341,7 @@ class Materialization:
             "retrocausality": "backward requirement planning; no retrocausal influence",
             "cosmic_infrastructure": "Landauer and light-speed limits reported; no energy harvesting",
             "absolute_unbounded": "every operation is bounded and reports its limits",
+            "marketplace_instant_sales": "Next.js storefront + Base payment verification; no real sale or deployed contract",
             "suave_auction_integration": "local SUAVE devnet and OFA bundle flow; devnet sETH, no real market cash",
             "lean_sp1_vault_integration": "Lean request spec and preflight adapters; no proof, relay, vault, or cash",
             "embodiment_bridge": "verified HTTPS hardware bridge; no device is present by default",

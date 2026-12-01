@@ -43,6 +43,7 @@ from .transformation import TransformationEngine
 from .embodiment import EmbodimentBridge
 from .transmutation import BENEFICIARY, TransmutationEngine
 from .auction import AuctionEngine
+from .marketplace import MarketplaceEngine
 from .orchestration import Orchestrator, Task
 from .pathfinder import operators_from
 from .protocol import BANNED_PHRASES, DeterministicProtocol, audit_language
@@ -73,6 +74,17 @@ class ConsultRequest(BaseModel):
 
 class AbsorbRequest(ConsultRequest):
     pass
+
+
+class MarketplaceGenerateRequest(BaseModel):
+    prompt: str = Field(min_length=1, max_length=500)
+    price_eth: str = Field(default="0.001", min_length=1, max_length=20)
+    use_ai: bool = False
+
+
+class MarketplaceVerifyRequest(BaseModel):
+    asset_id: str = Field(min_length=1, max_length=80)
+    tx_hash: str = Field(min_length=66, max_length=66)
 
 
 class SynthesizeRequest(BaseModel):
@@ -386,6 +398,7 @@ def create_app(store_path: str = ":memory:") -> FastAPI:
     embodiment = EmbodimentBridge(store)
     transmutation = TransmutationEngine(store)
     auction = AuctionEngine(store)
+    marketplace = MarketplaceEngine(store)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
@@ -411,6 +424,7 @@ def create_app(store_path: str = ":memory:") -> FastAPI:
     app.state.embodiment = embodiment
     app.state.transmutation = transmutation
     app.state.auction = auction
+    app.state.marketplace = marketplace
     api_key = ApiKey()
     limiter = RateLimiter()
     metrics = Metrics()
@@ -584,6 +598,10 @@ def create_app(store_path: str = ":memory:") -> FastAPI:
                 "GET /auction/status",
                 "GET /auction/preflight",
                 "GET /auction/ui",
+                "POST /marketplace/generate",
+                "GET /marketplace/asset/{asset_id}",
+                "POST /marketplace/verify",
+                "GET /marketplace/asset/{asset_id}/download",
                 "GET /properties",
                 "GET /security/audit",
                 "GET /security/sbom",
@@ -1634,6 +1652,32 @@ def create_app(store_path: str = ":memory:") -> FastAPI:
     @app.get("/auction/ui")
     def auction_ui() -> dict[str, Any]:
         return auction.ui()
+
+    @app.post("/marketplace/generate")
+    def marketplace_generate(request: MarketplaceGenerateRequest) -> dict[str, Any]:
+        try:
+            return marketplace.generate(request.prompt, request.price_eth, request.use_ai)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    @app.get("/marketplace/asset/{asset_id}")
+    def marketplace_asset(asset_id: str) -> dict[str, Any]:
+        asset = marketplace.get(asset_id)
+        if asset is None:
+            raise HTTPException(status_code=404, detail="unknown_asset")
+        return asset
+
+    @app.post("/marketplace/verify")
+    def marketplace_verify(request: MarketplaceVerifyRequest) -> JSONResponse:
+        result = marketplace.verify_payment(request.asset_id, request.tx_hash)
+        return JSONResponse(status_code=200 if result.get("verified") else 402, content=result)
+
+    @app.get("/marketplace/asset/{asset_id}/download")
+    def marketplace_download(asset_id: str, tx_hash: str | None = Query(default=None)) -> dict[str, Any]:
+        result = marketplace.download(asset_id, tx_hash)
+        if not result.get("ok"):
+            raise HTTPException(status_code=int(result.get("status", 402)), detail=result.get("reason"))
+        return result
 
     def _report(
         query: str,

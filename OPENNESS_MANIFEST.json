@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-01T15:58:43.073388+00:00",
-  "commit": "d6f29eabb0a1b16a66912094d8dcdf3723d6304b",
+  "generated_at": "2026-12-01T20:57:41.445829+00:00",
+  "commit": "4a6379b2419ba4f6fba9751e02951051e047137a",
   "root": "sovereign",
-  "duration_s": 0.458,
+  "duration_s": 0.494,
   "license_file": "LICENSE",
   "source_files": [
     {
@@ -27,8 +27,8 @@
     },
     {
       "path": "sovereign/api.py",
-      "sha256": "c7bce5acbc182a5dbea88d2e5ce4769cf5233631ba75321e94c2210a24ca4357",
-      "lines": 1716
+      "sha256": "6e875685ff3c0345014eb5c1b1061a611b9082ba1eca5547d79a08f7efdb17b8",
+      "lines": 1760
     },
     {
       "path": "sovereign/arabic.py",
@@ -77,8 +77,8 @@
     },
     {
       "path": "sovereign/contract.py",
-      "sha256": "c3836195764eeab8edac30cbc18686f3ac5ba50b875105b7bd5eeaffd2ea2b15",
-      "lines": 352
+      "sha256": "d4b37e240a1c0a51aeb68def37e6f25bc48d19f0356d5f748e2e6966a1c8839b",
+      "lines": 359
     },
     {
       "path": "sovereign/cosmic.py",
@@ -102,8 +102,8 @@
     },
     {
       "path": "sovereign/demands.py",
-      "sha256": "fcf82edece8f58d013b8478cabaac9e61610f952f748c44f05f582c73b8d4cbd",
-      "lines": 312
+      "sha256": "9a1fb8133555f0f944dbe09312ee6b77d3025ec564cf3c81675ecafe0f6f21bc",
+      "lines": 314
     },
     {
       "path": "sovereign/diagnostics.py",
@@ -201,14 +201,19 @@
       "lines": 132
     },
     {
+      "path": "sovereign/marketplace.py",
+      "sha256": "1b63fb8d1f2bbfc92298b6a01e6e479e7934dbd31e646dfe237a6832c5323cd2",
+      "lines": 343
+    },
+    {
       "path": "sovereign/mastery.py",
       "sha256": "6c68b9efc3cf000458af98a0627f0c78700d90918b844a86f6913f995e03589b",
       "lines": 75
     },
     {
       "path": "sovereign/materialization.py",
-      "sha256": "c432d2a8d6dd4e9ca6385b4a3b6ef9b044adc0976cf9b166ac8e8382287c82ba",
-      "lines": 421
+      "sha256": "bffff64ee6cb7c5058e9bd3095f150fc268a797a9f49249234b6fc70d36a6130",
+      "lines": 422
     },
     {
       "path": "sovereign/media.py",
@@ -552,6 +557,13 @@
       "name": "uvicorn",
       "version": "0.55.0",
       "license": "BSD-3-Clause",
+      "open_source": true,
+      "direct": true
+    },
+    {
+      "name": "z3-solver",
+      "version": "5.4.1.0",
+      "license": "MIT License",
       "open_source": true,
       "direct": true
     }

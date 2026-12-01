@@ -107,6 +107,13 @@ REQUIREMENTS: list[dict[str, Any]] = [
         "note": "no sensors, actuators, or physical bridge",
     },
     {
+        "id": "marketplace_instant_sales",
+        "need": "sell generated research assets for real money with instant delivery",
+        "status": "partial",
+        "evidence": ["sovereign/marketplace.py", "/marketplace/generate", "marketplace/app/page.tsx", "marketplace/contracts/SovereignAssetMarket.sol", "deploy/marketplace/docker-compose.yaml"],
+        "note": "runnable Next.js + Base payment verification path; no real sale, no deployed contract, Z3 proves structure only",
+    },
+    {
         "id": "suave_auction_integration",
         "need": "assemble SUAVE block-auction components and sell bundles for real revenue",
         "status": "partial",

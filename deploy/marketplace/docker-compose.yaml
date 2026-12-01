@@ -1,0 +1,21 @@
+services:
+  api:
+    build:
+      context: ../..
+      dockerfile: deploy/transmutation/Dockerfile
+    environment:
+      BASE_RPC_URL: https://mainnet.base.org
+    ports:
+      - "12000:12000"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ../../marketplace
+    environment:
+      SOVEREIGN_API_BASE: http://api:12000
+    depends_on:
+      - api
+    ports:
+      - "12001:12001"
+    restart: unless-stopped
